@@ -24,7 +24,7 @@ organized library with no hands on keyboard.
 ## How it works
 
 Libation's folder template must end with the Audible ASIN (e.g.
-`Andy Weir - Project Hail Mary [B08G9PRS1K]`). On an interval, libation-sort:
+`Jane Author - A Novel [B0EXAMPLE1]`). On an interval, libation-sort:
 
 1. Scans the staging directory for book folders and extracts each ASIN.
 2. Looks the book up in Libation's `LibationContext.db` via a point-in-time
@@ -117,13 +117,13 @@ fallback = "nonfiction"
 [flag_messages]
 review = "children's/teen category — move to kids/ if it belongs there"
 
-# Publisher beats category ladders: a Great Courses history lecture is a
+# Publisher beats category ladders: a lecture publisher's history course is a
 # course, not nonfiction.
 [[rule]]
-name = "the-great-courses"
+name = "lecture-publisher"
 target = "courses"
-match.contributors = ["The Great Courses"]
-match.series_prefixes = ["The Great Courses"]
+match.contributors = ["Lecture Hall"]
+match.series_prefixes = ["Lecture Hall"]
 
 # Annotation-only: flag likely kids' books for manual review, keep going.
 [[rule]]

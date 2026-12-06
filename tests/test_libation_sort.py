@@ -25,11 +25,11 @@ def book(ladders=(), contributors=(), series=(), liberated=True, asin="B00000000
 
 class TestClassify:
     def test_great_courses_contributor_wins_over_everything(self):
-        b = book(ladders=[["18573370011"]], contributors=["The Great Courses"])
+        b = book(ladders=[["18573370011"]], contributors=["Lecture Hall"])
         assert ls.classify(b, RULES).category == "courses"
 
     def test_great_courses_series_prefix(self):
-        b = book(series=["The Great Courses: Ancient History"])
+        b = book(series=["Lecture Hall: Ancient History"])
         assert ls.classify(b, RULES).category == "courses"
 
     def test_language_learning_root_is_courses(self):
@@ -178,7 +178,7 @@ def test_snapshot_wal_db_from_readonly_dir(tmp_path):
     dbdir = tmp_path / "db"
     dbdir.mkdir()
     dbfile = dbdir / "LibationContext.db"
-    make_db(dbfile, "B08G9PRS1K", ["18580606011"])
+    make_db(dbfile, "B0EXAMPLE1", ["18580606011"])
     writer = sqlite3.connect(dbfile)  # stays open, like the live Libation app
     writer.execute("PRAGMA journal_mode=WAL")
     writer.execute("INSERT INTO Books VALUES (2, 'B000000002', 'Wal Book')")
@@ -195,9 +195,9 @@ def test_snapshot_wal_db_from_readonly_dir(tmp_path):
 
 
 def test_moves_liberated_fiction_book(tmp_path):
-    asin = "B08G9PRS1K"
+    asin = "B0EXAMPLE1"
     make_db(tmp_path / "LibationContext.db", asin, ["18580606011", "123"])
-    folder = tmp_path / "staging" / f"Andy Weir - Project Hail Mary [{asin}]"
+    folder = tmp_path / "staging" / f"Jane Author - A Novel [{asin}]"
     cfg = make_config(tmp_path)
     folder.mkdir(parents=True)
     (folder / "book.m4b").write_bytes(b"audio")
@@ -211,7 +211,7 @@ def test_moves_liberated_fiction_book(tmp_path):
 
 
 def test_leaves_unliberated_book_alone(tmp_path):
-    asin = "B08G9PRS1K"
+    asin = "B0EXAMPLE1"
     make_db(tmp_path / "LibationContext.db", asin, ["18580606011"], liberated=False)
     cfg = make_config(tmp_path)
     folder = tmp_path / "staging" / f"Book [{asin}]"
@@ -223,7 +223,7 @@ def test_leaves_unliberated_book_alone(tmp_path):
 
 
 def test_respects_quiet_period(tmp_path):
-    asin = "B08G9PRS1K"
+    asin = "B0EXAMPLE1"
     make_db(tmp_path / "LibationContext.db", asin, ["18580606011"])
     cfg = make_config(tmp_path, quiet_seconds=3600)
     folder = tmp_path / "staging" / f"Book [{asin}]"
@@ -236,7 +236,7 @@ def test_respects_quiet_period(tmp_path):
 
 
 def test_dry_run_moves_nothing(tmp_path):
-    asin = "B08G9PRS1K"
+    asin = "B0EXAMPLE1"
     make_db(tmp_path / "LibationContext.db", asin, ["18580606011"])
     cfg = make_config(tmp_path, dry_run=True)
     folder = tmp_path / "staging" / f"Book [{asin}]"
@@ -264,7 +264,7 @@ def test_unknown_asin_reported_once(tmp_path):
 
 
 def test_existing_destination_is_not_overwritten(tmp_path):
-    asin = "B08G9PRS1K"
+    asin = "B0EXAMPLE1"
     make_db(tmp_path / "LibationContext.db", asin, ["18580606011"])
     cfg = make_config(tmp_path)
     name = f"Book [{asin}]"

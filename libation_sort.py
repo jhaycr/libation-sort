@@ -4,7 +4,7 @@
 Libation drops DRM-free audiobooks into a staging directory using a folder
 template that ends in the Audible ASIN, e.g.::
 
-    Andy Weir - Project Hail Mary [B08G9PRS1K]
+    Jane Author - A Novel [B0EXAMPLE1]
 
 This script reads each book's Audible category ladders, contributors, and
 series straight from Libation's own SQLite database (LibationContext.db),
