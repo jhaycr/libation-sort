@@ -28,12 +28,13 @@ fallback = "nonfiction"
 [flag_messages]
 review = "children's/teen category — move to kids/ if it belongs there"
 
-# Anything from The Great Courses is a course, no matter its category ladder.
+# Anything from a lecture publisher (Lecture Hall here) is a course, no
+# matter its category ladder.
 [[rule]]
-name = "the-great-courses"
+name = "lecture-publisher"
 target = "courses"
-match.contributors = ["The Great Courses"]
-match.series_prefixes = ["The Great Courses"]
+match.contributors = ["Lecture Hall"]
+match.series_prefixes = ["Lecture Hall"]
 
 # Children's Audiobooks / Teen & Young Adult: flag for manual review
 # (kids/ is hand-curated), then keep evaluating — they usually file to
@@ -68,7 +69,7 @@ match.category_roots = [
   "18580715011",
 ]
 
-# Language learning (Pimsleur and friends) files with the courses.
+# Language learning files with the courses.
 [[rule]]
 name = "language-learning"
 target = "courses"
